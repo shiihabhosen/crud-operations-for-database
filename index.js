@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const registrationController = require("./controller/registrationController");
 const allUserController = require("./controller/allUserController");
 const userDelateController = require("./controller/userDelateController");
+const updateController = require("./controller/updateController");
 const app = express();
 
 // middleware 
@@ -26,6 +27,7 @@ mongoose
 app.post("/registration", registrationController);
 app.get('/allusers', allUserController);
 app.delete('/delateuser/:id', userDelateController)
+app.post('/updateuser/:id', updateController)
 
 // server setup
 app.listen(4000, () => {
